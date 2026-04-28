@@ -3,8 +3,9 @@
 
 
 function addUser() {
-
-    const firstName = document.getElementById("firstName").value.trim();
+    
+    console.log("Hello, world!");
+    const firstName = document.getElementById("firstName").value.trim(); //this is for github 8B
     const lastName = document.getElementById("lastName").value.trim();
     const username = document.getElementById("username").value.trim();
     const password = document.getElementById("password").value.trim();
