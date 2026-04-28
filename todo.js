@@ -50,13 +50,12 @@ function setUserInfoInDiv(authDiv) {
     xhr.open("GET", "/todoapi/users");
     xhr.setRequestHeader("Authorization", getAuthHeaderWithBearerToken());
 
-    // set the callback function for the request 
+     
     xhr.onreadystatechange = function () {
 
         if (xhr.readyState === 4) {
             if (xhr.status === 200) {
-                // Populate the auth div with the user data
-                // returned from the backend REST API.
+                
 
                 const responseJson = JSON.parse(this.responseText);
                 const currentUser = responseJson.user;
@@ -88,18 +87,18 @@ function logout() {
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
             console.log ("Logout success ");
-            // Remove the token from localstorage and go to the login page.
+            
             localStorage.removeItem('token');
             window.location.href = "todo-login.html";
         } else if ( xhr.readyState === 4) {
-            // Parse the this.responseText into a JSON object.
+            
             const responseJson = JSON.parse(this.responseText);
             const errorMessage = ''
                 + responseJson.status
                 + ' - ' + responseJson.statusText
                 + ': ' + responseJson.message;
             alert(errorMessage);
-            // displayError (errorMessage);
+           
             console.log(errorMessage);
             console.log('username : ', xhr.data);
 

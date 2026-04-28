@@ -6,9 +6,7 @@ const ITEM_STATE_IN_PROGRESS = "in-progress"
 const ITEM_STATE_COMPLETE = "complete"
 const ITEM_STATE_CANCELED = "canceled"
 
-// console.log("listID: " + listID);
-// console.log("encodedListName " + encodedListName);
-// console.log("listName: " + listName);
+
 
 
 function urlParam(name) {
