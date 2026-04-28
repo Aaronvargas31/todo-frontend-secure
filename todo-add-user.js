@@ -1,4 +1,4 @@
-// alert('todo-add-user.js loaded' );
+
 
 
 
@@ -36,7 +36,7 @@ function addUser() {
         return;
     }
 
-    // Create the user object to send to the bakcend API.
+    
     const userData = {
         firstName: firstName,
         lastName: lastName,
@@ -44,7 +44,7 @@ function addUser() {
         password: password
     };
 
-    // send the user data to the backend API to create the user.
+    
 
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "/todoapi/users");
@@ -54,14 +54,12 @@ function addUser() {
         if (xhr.readyState === 4) {
             // Was a user successfully created ?
             if (xhr.status === 201) {
-                // Upon successful creation of a user, the todo backend acttually.
-                // logins the user in a returns a token in a response body.
-                // Store the token and redirect to the todo list page.
+                
                 const responseJson = JSON.parse(this.responseText);
                 const token = responseJson.token;
                 localStorage.setItem('token', token);
                 console.log('User created and logged in successfully');
-                // will this page get the token in localStorage before the redirect to the List
+                
                 window.location.href = "todo-list.html";
             } else {
                 //
